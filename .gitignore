@@ -1,0 +1,10 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+public/pdfjs/
+public/app-icon.png
+# built binary and personal test files
+MarkDF.exe
+EVT_short_Gemini.pdf
+*.log

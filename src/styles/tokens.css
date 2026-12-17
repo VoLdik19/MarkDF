@@ -1,0 +1,80 @@
+:root {
+  --accent-rgb: 249 115 22;
+  --accent: rgb(var(--accent-rgb));
+  --accent-soft: rgb(var(--accent-rgb) / 0.16);
+  --accent-strong: rgb(var(--accent-rgb) / 0.32);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  --titlebar-h: 40px;
+  --toolbar-h: 40px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1117;
+  --chrome: #0a0d12;
+  --surface-1: #141821;
+  --surface-2: #1a1f2a;
+  --surface-3: #232a37;
+  --surface-4: #2d3646;
+  --border: #262d3a;
+  --border-strong: #354055;
+  --text: #e7eaf0;
+  --text-dim: #9aa4b5;
+  --text-faint: #6a7487;
+  --editor-bg: #10141b;
+  --editor-active-line: rgb(255 255 255 / 0.03);
+  --hover: rgb(255 255 255 / 0.06);
+  --shadow: 0 12px 40px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.4);
+  --danger: #f87171;
+  --success: #4ade80;
+  --page-bg: #1b2029;
+
+  --syn-keyword: #c792ea;
+  --syn-string: #a5d6a7;
+  --syn-number: #f78c6c;
+  --syn-comment: #637086;
+  --syn-function: #82aaff;
+  --syn-type: #ffcb6b;
+  --syn-property: #89ddff;
+  --syn-tag: #f07178;
+  --syn-heading: #ffb86c;
+  --syn-link: #82aaff;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f5f8;
+  --chrome: #e4e7ee;
+  --surface-1: #ffffff;
+  --surface-2: #f7f8fb;
+  --surface-3: #eceff5;
+  --surface-4: #dde2ec;
+  --border: #dadfe9;
+  --border-strong: #c3cad8;
+  --text: #1c2330;
+  --text-dim: #566074;
+  --text-faint: #8791a3;
+  --editor-bg: #ffffff;
+  --editor-active-line: rgb(0 0 0 / 0.035);
+  --hover: rgb(0 0 0 / 0.05);
+  --shadow: 0 12px 40px rgb(30 40 70 / 0.18), 0 2px 8px rgb(30 40 70 / 0.12);
+  --danger: #dc2626;
+  --success: #16a34a;
+  --page-bg: #dfe3ec;
+
+  --syn-keyword: #8b3fd1;
+  --syn-string: #2e7d32;
+  --syn-number: #d9480f;
+  --syn-comment: #8a94a6;
+  --syn-function: #1f5fd1;
+  --syn-type: #a16207;
+  --syn-property: #0b7285;
+  --syn-tag: #c92a2a;
+  --syn-heading: #c2410c;
+  --syn-link: #1f5fd1;
+  color-scheme: light;
+}

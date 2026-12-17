@@ -1,0 +1,31 @@
+:root { color-scheme: light; }
+body { margin: 0; background: #fff; color: #1f2328; font: 16px/1.7 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.markdown-body { max-width: 860px; margin: 0 auto; padding: 40px 32px 80px; word-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.6em 0 .6em; font-weight: 650; }
+h1 { font-size: 2em; padding-bottom: .3em; border-bottom: 1px solid #d8dee4; }
+h2 { font-size: 1.5em; padding-bottom: .25em; border-bottom: 1px solid #d8dee4; }
+h3 { font-size: 1.25em; }
+p, ul, ol, blockquote, pre, table { margin: 0 0 1em; }
+a { color: #0969da; text-decoration: none; }
+ul, ol { padding-left: 1.7em; }
+li:has(> input[type=checkbox]) { list-style: none; margin-left: -1.4em; }
+blockquote { padding: .2em 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+code { font-family: "Cascadia Code", Consolas, monospace; font-size: .88em; background: #eff1f3; padding: .15em .4em; border-radius: 5px; }
+pre { background: #f6f8fa; border: 1px solid #d8dee4; border-radius: 8px; padding: 14px 16px; overflow: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 13px; }
+th { background: #f6f8fa; }
+hr { border: 0; height: 1px; background: #d1d9e0; margin: 2em 0; }
+.hljs-keyword, .hljs-literal, .hljs-built_in { color: #cf222e; }
+.hljs-string, .hljs-regexp { color: #0a3069; }
+.hljs-number, .hljs-symbol { color: #0550ae; }
+.hljs-comment, .hljs-quote { color: #6e7781; font-style: italic; }
+.hljs-title, .hljs-section { color: #8250df; }
+.hljs-type, .hljs-class .hljs-title { color: #953800; }
+.hljs-attr, .hljs-attribute, .hljs-variable { color: #0550ae; }
+.hljs-name, .hljs-tag { color: #116329; }
+.math-block { overflow-x: auto; text-align: center; }
+details.frontmatter { background: #f6f8fa; border: 1px solid #d8dee4; border-radius: 8px; padding: 6px 12px; font-size: .9em; }
+@media print { .markdown-body { max-width: none; padding: 0; } pre, blockquote, table, img { page-break-inside: avoid; } }
