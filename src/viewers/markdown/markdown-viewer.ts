@@ -40,7 +40,7 @@ export class MarkdownViewer implements Viewer {
   private syncLock = false;
   private renderSoon = debounce(() => this.renderPreview(), 120);
   private autosave = debounce(() => {
-    if (this.host.settings.get().autoSave && this.isDirty()) void this.save();
+    if (this.host.settings.get().autoSave && this.isDirty()) void this.autoSave();
   }, 1500);
 
   constructor(
@@ -346,9 +346,14 @@ export class MarkdownViewer implements Viewer {
     return !!this.editor && this.session.isDirty(this.editor.getText());
   }
 
+  /** Never prompts while the user is typing: a stale tab waits for an explicit save. */
+  private async autoSave(): Promise<void> {
+    if (!(await this.host.isStale(this.session.path))) await this.save();
+  }
+
   async save(): Promise<boolean> {
     if (!this.editor) return false;
-    await this.session.save(this.editor.getText());
+    if (!(await this.session.save(this.editor.getText()))) return false;
     this.dirty = false;
     this.host.setDirty(false);
     return true;
@@ -409,8 +414,6 @@ export class MarkdownViewer implements Viewer {
 }
 
 export const markdownViewerFactory: ViewerFactory = {
-  id: "markdown",
-  label: "Markdown",
   kinds: ["markdown"],
   create: (tab, host) => new MarkdownViewer(tab, host),
 };

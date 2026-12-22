@@ -15,10 +15,6 @@ export class Store<T> {
     for (const l of [...this.listeners]) l(next, previous);
   }
 
-  update(fn: (current: T) => T): void {
-    this.set(fn(this.value));
-  }
-
   subscribe(listener: (value: T, previous: T) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);

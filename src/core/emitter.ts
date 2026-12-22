@@ -14,8 +14,4 @@ export class Emitter<Events extends Record<string, unknown>> {
       (handler as (p: Events[K]) => void)(payload);
     }
   }
-
-  clear(): void {
-    this.handlers.clear();
-  }
 }

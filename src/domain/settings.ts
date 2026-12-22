@@ -21,7 +21,6 @@ export interface Settings {
   restoreSession: boolean;
   pdfDefaultZoom: "fit-width" | "fit-page" | "100";
   pdfDarkMode: boolean;
-  pdfAuthorName: string;
   showStatusBar: boolean;
 }
 
@@ -43,7 +42,6 @@ export const DEFAULT_SETTINGS: Settings = {
   restoreSession: true,
   pdfDefaultZoom: "fit-width",
   pdfDarkMode: false,
-  pdfAuthorName: "",
   showStatusBar: true,
 };
 
@@ -81,7 +79,6 @@ export const SETTING_DEFS: SettingDef[] = [
 
   { key: "pdfDefaultZoom", group: "PDF", label: "Default zoom", type: "select", options: [opt("fit-width", "Fit width"), opt("fit-page", "Fit page"), opt("100", "100%")] },
   { key: "pdfDarkMode", group: "PDF", label: "Invert PDF colors in dark theme", description: "Easier on the eyes at night. Does not change the file.", type: "toggle" },
-  { key: "pdfAuthorName", group: "PDF", label: "Annotation author", description: "Reserved for annotation metadata.", type: "text", placeholder: "Your name" },
 
   { key: "autoSave", group: "Files", label: "Auto-save text files", description: "Saves Markdown/code a moment after you stop typing.", type: "toggle" },
   { key: "watchExternalChanges", group: "Files", label: "Reload when file changes on disk", type: "toggle" },

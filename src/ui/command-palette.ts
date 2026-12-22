@@ -17,10 +17,6 @@ export class CommandPalette {
 
   constructor(private getItems: () => PaletteItem[]) {}
 
-  get isOpen(): boolean {
-    return this.handle !== null;
-  }
-
   open(initialQuery = ""): void {
     if (this.handle) return this.close();
     const items = this.getItems();

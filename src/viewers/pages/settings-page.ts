@@ -107,8 +107,6 @@ export class SettingsPage implements Viewer {
 }
 
 export const settingsPageFactory: ViewerFactory = {
-  id: "settings",
-  label: "Settings",
   pages: ["settings"],
   create: (_tab, host) => new SettingsPage(host),
 };

@@ -13,8 +13,4 @@ export class TauriRecentService implements RecentService {
   remove(path: string): Promise<string[]> {
     return call<string[]>("remove_recent", { path });
   }
-
-  async clear(): Promise<void> {
-    await call<void>("clear_recent");
-  }
 }

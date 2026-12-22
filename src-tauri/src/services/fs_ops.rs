@@ -10,10 +10,7 @@ use std::time::UNIX_EPOCH;
 pub struct FileInfo {
     pub path: String,
     pub name: String,
-    pub dir: String,
-    pub ext: String,
     pub kind: FileKind,
-    pub size: u64,
     pub modified_ms: u64,
 }
 
@@ -68,10 +65,7 @@ pub fn file_info(path: &Path) -> AppResult<FileInfo> {
     Ok(FileInfo {
         path: path.to_string_lossy().into_owned(),
         name: path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(),
-        dir: path.parent().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default(),
-        ext: file_kind::extension_of(path),
         kind: file_kind::detect(path),
-        size: meta.len(),
         modified_ms,
     })
 }
@@ -118,7 +112,6 @@ mod tests {
         let p = dir.path().join("x.pdf");
         std::fs::write(&p, b"12345").unwrap();
         let i = file_info(&p).unwrap();
-        assert_eq!(i.size, 5);
         assert_eq!(i.kind, FileKind::Pdf);
         assert_eq!(i.name, "x.pdf");
         assert!(file_info(dir.path()).is_err());

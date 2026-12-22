@@ -221,15 +221,7 @@ export class PageView {
     return { x: (c.left - r.left) * sx, y: (c.top - r.top) * sy, w: c.width * sx, h: c.height * sy };
   }
 
-  get textLayerElement(): HTMLElement {
-    return this.textDiv;
-  }
-
   /** Raw pdf.js page (for search and thumbnails). */
-  get pdfPage(): PdfPage {
-    return this.page;
-  }
-
   dispose(): void {
     this.generation++;
     this.renderTask?.cancel();

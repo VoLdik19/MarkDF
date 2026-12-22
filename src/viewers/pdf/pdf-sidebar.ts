@@ -94,7 +94,7 @@ export class PdfSidebar {
     void this.loadOutline(doc, gen);
   }
 
-  /** Thumbnails render one at a time and retry, because the main view may cancel renders of the same page. */
+  /** Thumbnails render one at a time and retry, because a render can come back empty. */
   private queue: Promise<void> = Promise.resolve();
   private renderThumb(cell: HTMLElement, gen: number): Promise<void> {
     this.queue = this.queue.then(async () => {

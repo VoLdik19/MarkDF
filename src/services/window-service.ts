@@ -10,7 +10,6 @@ export class WindowService {
   minimize = () => this.win.minimize();
   toggleMaximize = () => this.win.toggleMaximize();
   close = () => this.win.close();
-  destroy = () => this.win.destroy();
   isMaximized = () => this.win.isMaximized();
   show = () => this.win.show();
   setTitle = (title: string) => this.win.setTitle(title);

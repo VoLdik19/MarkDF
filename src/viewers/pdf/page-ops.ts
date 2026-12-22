@@ -8,10 +8,6 @@ function assertIndex(doc: PDFDocument, index: number): void {
   if (index < 0 || index >= doc.getPageCount()) throw new Error(`Page ${index + 1} does not exist`);
 }
 
-export async function pageCount(bytes: Uint8Array): Promise<number> {
-  return (await load(bytes)).getPageCount();
-}
-
 export async function rotatePages(bytes: Uint8Array, indices: number[], delta: 90 | -90 | 180): Promise<Uint8Array> {
   const doc = await load(bytes);
   for (const i of indices) {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { basename, dirname, extname, isUrl, relativePath, resolveRelative, samePath, stem, withExtension } from "../src/core/path";
 import { fuzzyFilter, fuzzyScore } from "../src/core/fuzzy";
-import { formatBytes, relativeTime, slugify } from "../src/core/format";
+import { formatBytes, slugify } from "../src/core/format";
 import { UndoStack } from "../src/domain/undo-stack";
 import { TabManager } from "../src/domain/tab-manager";
 import { DEFAULT_SETTINGS, sanitizeSettings } from "../src/domain/settings";
@@ -41,7 +41,6 @@ describe("format & fuzzy", () => {
     expect(formatBytes(2048)).toBe("2.0 KB");
     expect(slugify("Hello, Wörld! 123")).toBe("hello-world-123");
     expect(slugify("Příliš žluťoučký")).toBe("prilis-zlutoucky");
-    expect(relativeTime(1000, 1000 + 10_000)).toBe("just now");
   });
   it("fuzzy matches subsequences and ranks", () => {
     expect(fuzzyScore("xyz", "abc")).toBeNull();

@@ -2,6 +2,7 @@ import { h } from "../core/dom";
 import type { Tab } from "../domain/tab";
 import type { TabManager } from "../domain/tab-manager";
 import type { AppServices } from "../services/container";
+import { VersionTracker } from "../services/version-tracker";
 import type { Store } from "../core/store";
 import type { Settings } from "../domain/settings";
 import type { StatusItem, Viewer, ViewerHost } from "../viewers/viewer";
@@ -19,13 +20,13 @@ export interface WorkspaceHooks {
   syncMtime(path: string): Promise<void>;
   renamed(tab: Tab, newPath: string): void;
   statusChanged(items: StatusItem[]): void;
-  commandsChanged(): void;
 }
 
 /** Owns one live viewer per tab and shows only the active one. */
 export class Workspace {
   readonly element = h("main", { class: "workspace" });
   private entries = new Map<string, Entry>();
+  private versions = new VersionTracker(async (path) => (await this.services.files.info(path)).modified_ms);
 
   constructor(
     private tabs: TabManager,
@@ -54,11 +55,49 @@ export class Workspace {
         if (entry) entry.status = items;
         if (this.tabs.active?.id === tab.id) this.hooks.statusChanged(items);
       },
-      syncMtime: (path) => this.hooks.syncMtime(path),
+      syncMtime: (path) => this.track(tab.id, path),
+      isStale: (path) => this.versions.isStale(tab.id, path),
+      confirmWrite: (path) => this.confirmWrite(tab, path),
+      saved: async (path) => {
+        await this.track(tab.id, path);
+        await this.refreshOthers(tab.id, path);
+      },
       renamed: (newPath) => this.hooks.renamed(tab, newPath),
       openPath: (path) => this.hooks.openPath(path),
-      requestCommandRefresh: () => this.hooks.commandsChanged(),
     };
+  }
+
+  private async track(tabId: string, path: string): Promise<void> {
+    await this.versions.record(tabId, path);
+    await this.hooks.syncMtime(path);
+  }
+
+  private async confirmWrite(tab: Tab, path: string): Promise<boolean> {
+    if (!(await this.versions.isStale(tab.id, path))) return true;
+    const choice = await this.services.prompter.confirm({
+      title: "File changed",
+      message: `"${tab.title}" was changed after this tab opened it (by another tab or another program). Saving now replaces those changes.`,
+      confirmLabel: "Overwrite",
+      danger: true,
+    });
+    return choice === "confirm";
+  }
+
+  /** Reloads other tabs of a just-saved file; tabs with their own edits are left alone and warned. */
+  private async refreshOthers(tabId: string, path: string): Promise<void> {
+    for (const id of this.versions.others(tabId, path)) {
+      const viewer = this.entries.get(id)?.viewer;
+      if (!viewer?.reload) continue;
+      if (viewer.isDirty()) {
+        this.services.notifier.toast("Another tab of this file still has unsaved edits made on the older version.", "info");
+        continue;
+      }
+      try {
+        await viewer.reload();
+      } catch (e) {
+        this.services.notifier.toast(`Could not refresh the other tab: ${(e as Error).message}`, "error");
+      }
+    }
   }
 
   /** Makes the tab's viewer visible, creating and loading it on first use. */
@@ -70,7 +109,6 @@ export class Workspace {
       this.hooks.statusChanged(entry.status);
       entry.viewer.onShow?.();
       entry.viewer.focus?.();
-      this.hooks.commandsChanged();
     }
   }
 
@@ -89,7 +127,7 @@ export class Workspace {
       viewer = factory.create(tab, this.hostFor(tab));
       try {
         await viewer.load();
-        if (tab.path) await this.hooks.syncMtime(tab.path);
+        if (tab.path) await this.track(tab.id, tab.path);
       } catch (e) {
         viewer.dispose();
         viewer = this.errorViewer(tab, e as Error);
@@ -123,6 +161,7 @@ export class Workspace {
     entry.viewer.dispose();
     entry.container.remove();
     this.entries.delete(tabId);
+    this.versions.forget(tabId);
   }
 
   isLoaded(tabId: string): boolean {

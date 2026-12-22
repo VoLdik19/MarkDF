@@ -78,7 +78,7 @@ export class HtmlViewer implements Viewer {
 
   async save(): Promise<boolean> {
     if (!this.editor) return false;
-    await this.session.save(this.editor.getText());
+    if (!(await this.session.save(this.editor.getText()))) return false;
     this.dirty = false;
     this.host.setDirty(false);
     return true;
@@ -114,8 +114,6 @@ export class HtmlViewer implements Viewer {
 }
 
 export const htmlViewerFactory: ViewerFactory = {
-  id: "html",
-  label: "HTML",
   kinds: ["html"],
   create: (tab, host) => new HtmlViewer(tab, host),
 };

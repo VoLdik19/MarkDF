@@ -19,11 +19,15 @@ export interface ViewerHost {
   setStatus(items: StatusItem[]): void;
   /** Records the file's current modified time so our own writes are not seen as external changes. */
   syncMtime(path: string): Promise<void>;
+  /** True when the file changed on disk since this tab loaded or saved it. */
+  isStale(path: string): Promise<boolean>;
+  /** Call before overwriting: asks the user when the tab is stale. False means "don't write". */
+  confirmWrite(path: string): Promise<boolean>;
+  /** Call after writing: records the new version and refreshes other tabs of the file. */
+  saved(path: string): Promise<void>;
   /** Called after "Save As" so the tab follows the new file. */
   renamed(newPath: string): void;
   openPath(path: string): Promise<void>;
-  /** Re-reads the recent list etc. after state-changing actions. */
-  requestCommandRefresh(): void;
 }
 
 export interface Viewer {
@@ -42,8 +46,6 @@ export interface Viewer {
 }
 
 export interface ViewerFactory {
-  id: string;
-  label: string;
   kinds?: FileKind[];
   pages?: PageId[];
   create(tab: Tab, host: ViewerHost): Viewer;

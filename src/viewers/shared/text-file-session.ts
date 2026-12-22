@@ -30,10 +30,13 @@ export class TextFileSession {
     return currentText !== this.savedText;
   }
 
-  async save(text: string): Promise<void> {
+  /** Returns false when the user declines to overwrite a newer version. */
+  async save(text: string): Promise<boolean> {
+    if (!(await this.host.confirmWrite(this.currentPath))) return false;
     await this.host.services.files.writeText(this.currentPath, text);
     this.savedText = text;
-    await this.host.syncMtime(this.currentPath);
+    await this.host.saved(this.currentPath);
+    return true;
   }
 
   /** Returns false when the user cancels the dialog. */
@@ -43,7 +46,7 @@ export class TextFileSession {
     await this.host.services.files.writeText(target, text);
     this.currentPath = target;
     this.savedText = text;
-    await this.host.syncMtime(target);
+    await this.host.saved(target);
     this.host.renamed(target);
     return true;
   }

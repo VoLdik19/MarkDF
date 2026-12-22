@@ -845,6 +845,7 @@ export class PdfViewer implements Viewer {
     if (!this.session.dirty) return true;
     if (this.encrypted) throw new Error("Saving password-protected PDFs is not supported.");
     this.finishTextEdit();
+    if (!(await this.host.confirmWrite(this.path))) return false;
     const out = await this.withBusy(async () => {
       const bytes = this.session.annotations.length ? await this.flattened() : this.session.bytes;
       await this.host.services.files.writeBytes(this.path, bytes);
@@ -853,7 +854,7 @@ export class PdfViewer implements Viewer {
     if (!out) return false;
     this.selectedId = null;
     this.session.markSaved(out);
-    await this.host.syncMtime(this.path);
+    await this.host.saved(this.path);
     return true;
   }
 
@@ -871,7 +872,7 @@ export class PdfViewer implements Viewer {
     this.path = target;
     this.selectedId = null;
     this.session.markSaved(out);
-    await this.host.syncMtime(target);
+    await this.host.saved(target);
     this.host.renamed(target);
     return true;
   }
@@ -880,6 +881,7 @@ export class PdfViewer implements Viewer {
     const bytes = await this.host.services.files.readBytes(this.path);
     this.selectedId = null;
     this.session.markSaved(bytes);
+    await this.host.syncMtime(this.path);
   }
 
   onShow(): void {
@@ -950,8 +952,6 @@ export class PdfViewer implements Viewer {
 }
 
 export const pdfViewerFactory: ViewerFactory = {
-  id: "pdf",
-  label: "PDF",
   kinds: ["pdf"],
   create: (tab, host) => new PdfViewer(tab, host),
 };

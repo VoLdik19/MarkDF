@@ -188,8 +188,6 @@ export class ImageViewer implements Viewer {
 }
 
 export const imageViewerFactory: ViewerFactory = {
-  id: "image",
-  label: "Image",
   kinds: ["image"],
   create: (tab, host) => new ImageViewer(tab, host),
 };

@@ -13,8 +13,4 @@ export class ViewerRegistry {
     if (tab.page) return this.factories.find((f) => f.pages?.includes(tab.page!));
     return this.factories.find((f) => f.kinds?.includes(tab.kind as never));
   }
-
-  all(): readonly ViewerFactory[] {
-    return this.factories;
-  }
 }

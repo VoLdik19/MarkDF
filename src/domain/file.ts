@@ -3,10 +3,7 @@ export type FileKind = "markdown" | "pdf" | "image" | "csv" | "html" | "code" | 
 export interface FileInfo {
   path: string;
   name: string;
-  dir: string;
-  ext: string;
   kind: FileKind;
-  size: number;
   modified_ms: number;
 }
 

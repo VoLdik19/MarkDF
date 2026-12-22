@@ -79,8 +79,6 @@ export class StartPage implements Viewer {
 }
 
 export const startPageFactory: ViewerFactory = {
-  id: "start",
-  label: "Start page",
   pages: ["start"],
   create: (_tab, host) => new StartPage(host),
 };

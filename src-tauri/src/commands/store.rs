@@ -41,8 +41,3 @@ pub fn remove_recent(state: State<'_, AppState>, path: String) -> AppResult<Vec<
     save_recent_list(&state, &updated)?;
     Ok(updated)
 }
-
-#[tauri::command]
-pub fn clear_recent(state: State<'_, AppState>) -> AppResult<()> {
-    save_recent_list(&state, &[])
-}

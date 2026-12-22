@@ -31,7 +31,6 @@ export interface RecentService {
   list(): Promise<string[]>;
   push(path: string): Promise<string[]>;
   remove(path: string): Promise<string[]>;
-  clear(): Promise<void>;
 }
 
 export type ToastKind = "info" | "success" | "error";

@@ -3,7 +3,7 @@ import { PDFDocument } from "pdf-lib";
 import { PdfEditSession } from "../src/viewers/pdf/edit-session";
 import { boundsOf, mergeLineRects, resizeByHandle, translate, type Annotation } from "../src/viewers/pdf/model";
 import { makeMapper, applyAnnotations, normalizeRotation } from "../src/viewers/pdf/pdf-writer";
-import { deletePage, extractPages, insertBlankAfter, insertPdfAfter, movePage, pageCount, rotatePages } from "../src/viewers/pdf/page-ops";
+import { deletePage, extractPages, insertBlankAfter, insertPdfAfter, movePage, rotatePages } from "../src/viewers/pdf/page-ops";
 import { findMatches, partRect } from "../src/viewers/pdf/pdf-search";
 
 async function makePdf(pages = 3): Promise<Uint8Array> {
@@ -14,6 +14,8 @@ async function makePdf(pages = 3): Promise<Uint8Array> {
 
 const pos = (a: Annotation | undefined) => a as unknown as { x: number; y: number };
 const rect = (id: string, page = 0): Annotation => ({ id, page, type: "rect", x: 10, y: 20, w: 50, h: 30, stroke: "#ff0000", fill: null, width: 2 });
+
+const pageCount = async (bytes: Uint8Array) => (await PDFDocument.load(bytes)).getPageCount();
 
 describe("annotation model", () => {
   it("translates and measures", () => {

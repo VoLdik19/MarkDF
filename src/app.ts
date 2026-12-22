@@ -112,7 +112,6 @@ export class App implements AppActions {
       syncMtime: (p) => this.syncMtime(p),
       renamed: (tab, newPath) => this.onRenamed(tab, newPath),
       statusChanged: (items) => this.statusBar.setItems(items),
-      commandsChanged: () => undefined,
     });
     this.commands.addProvider(() => this.workspace.activeViewer?.commands?.() ?? []);
 

@@ -54,7 +54,6 @@ pub fn run() {
             commands::store::get_recent,
             commands::store::push_recent,
             commands::store::remove_recent,
-            commands::store::clear_recent,
             commands::shell::open_external,
             commands::shell::reveal_in_folder,
             commands::launch::take_launch_files,

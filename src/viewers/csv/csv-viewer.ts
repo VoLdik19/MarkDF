@@ -122,7 +122,7 @@ export class CsvViewer implements Viewer {
 
   async save(): Promise<boolean> {
     if (!this.editor) return false;
-    await this.session.save(this.editor.getText());
+    if (!(await this.session.save(this.editor.getText()))) return false;
     this.dirty = false;
     this.host.setDirty(false);
     return true;
@@ -159,8 +159,6 @@ export class CsvViewer implements Viewer {
 }
 
 export const csvViewerFactory: ViewerFactory = {
-  id: "csv",
-  label: "CSV / TSV",
   kinds: ["csv"],
   create: (tab, host) => new CsvViewer(tab, host),
 };
